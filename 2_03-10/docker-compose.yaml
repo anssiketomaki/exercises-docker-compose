@@ -16,7 +16,9 @@ services:
           - 8080:8080
         container_name: backend
         environment:
-          REDIS_HOST: redis
+          - REDIS_HOST=redis
+          - REQUEST_ORIGIN=http://localhost:5001
+          
 
     redis:
         image: redis:8.10.5
