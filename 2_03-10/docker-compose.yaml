@@ -1,0 +1,17 @@
+services:
+    frontend:
+        build:
+          context: ../example-app/frontend
+          dockerfile: Dockerfile.frontend
+        ports:
+          - "5001:5001"
+        container_name: frontend
+
+    backend:
+        build:
+          context: ../example-app/backend
+          dockerfile: Dockerfile.backend
+        platform: linux/amd64
+        ports:
+          - "8080:8080"
+        container_name: backend
