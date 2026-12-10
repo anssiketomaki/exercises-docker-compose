@@ -22,18 +22,19 @@ services:
           - POSTGRES_PASSWORD=postgres
         depends_on:
           - db
-          
-    db:
-      image: postgres:18
-      restart: unless-stopped
-      environment:
-        - POSTGRES_PASSWORD=postgres
-      volumes:
-        - database:/var/lib/postgresql
-
+  
     redis:
         image: redis:8.10.5
         restart: unless-stopped
 
-volumes:
-  database:
+    db:
+      image: postgres:18
+      restart: unless-stopped
+      environment:
+        POSTGRES_PASSWORD: postgres
+      volumes:
+        - ./pgdata:/var/lib/postgresql
+        # this following long form did not pass tests
+        # - type: bind
+        #   source: ./pgdata
+        #   target: /var/lib/postgresql
