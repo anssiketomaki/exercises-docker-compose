@@ -18,10 +18,22 @@ services:
         environment:
           - REDIS_HOST=redis
           - REQUEST_ORIGIN=http://localhost:5001
+          - POSTGRES_HOST=db
+          - POSTGRES_PASSWORD=postgres
+        depends_on:
+          - db
           
+    db:
+      image: postgres:18
+      restart: unless-stopped
+      environment:
+        - POSTGRES_PASSWORD=postgres
+      volumes:
+        - database:/var/lib/postgresql
 
     redis:
         image: redis:8.10.5
-        platform: linux/amd64
-        hostname: REDIS_HOST
         restart: unless-stopped
+
+volumes:
+  database:
